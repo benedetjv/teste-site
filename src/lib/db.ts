@@ -312,6 +312,7 @@ export async function createClickSession(params: {
 
   try {
     const pool = getDatabasePool();
+    await runMigrations();
     // Ensure columns exist safely without error if migration hasn't run yet
     try {
       await pool.query(`
